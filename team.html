@@ -167,6 +167,89 @@
       color: var(--gold);
     }
 
+    .tier-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin: 44px 0 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 360px));
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-members {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .team-card {
+      background: var(--card-bg);
+      border: 1px solid var(--gold-dim);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .team-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+
+    .advisor-card {
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 28px 28px;
+    }
+
+    .card-role {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .card-name {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-white);
+      margin-bottom: 6px;
+    }
+
+    .card-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .member-pill {
+      background: rgba(15, 15, 15, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 14.5px;
+      color: var(--silver);
+    }
+
     /* Institutional NIDAR-Style Footer */
     footer {
       position: relative;
@@ -285,80 +368,6 @@
         justify-content: center;
       }
     }
-    
-    .tier-label {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold);
-      text-align: center;
-      margin: 44px 0 18px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 360px));
-      justify-content: center;
-      gap: 20px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-    .grid-members {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 14px;
-    }
-    .team-card {
-      background: var(--card-bg);
-      border: 1px solid var(--gold-dim);
-      border-radius: 14px;
-      padding: 24px 20px;
-      text-align: center;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .team-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--gold);
-    }
-    .advisor-card {
-      max-width: 460px;
-      margin: 0 auto;
-      padding: 28px 28px;
-    }
-    .card-role {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-    .card-name {
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--text-white);
-      margin-bottom: 6px;
-    }
-    .card-sub {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-    .member-pill {
-      background: rgba(15, 15, 15, 0.78);
-      border: 1px solid rgba(212, 175, 55, 0.2);
-      border-radius: 10px;
-      padding: 14px 16px;
-      text-align: center;
-      font-size: 14.5px;
-      color: var(--silver);
-    }
-
   </style>
 </head>
 <body>
@@ -372,11 +381,11 @@
         <span class="brand-title">Team Sudarshan</span>
       </a>
       <div class="nav-links">
-        <a href="index.html" class="nav-link ">HOME</a>
+        <a href="index.html" class="nav-link">HOME</a>
         <a href="team.html" class="nav-link active">MEET THE TEAM</a>
-        <a href="drones.html" class="nav-link ">DRONES</a>
-        <a href="competitions.html" class="nav-link ">COMPETITIONS</a>
-        <a href="gallary.html" class="nav-link ">GALLERY</a>
+        <a href="drones.html" class="nav-link">DRONES</a>
+        <a href="competitions.html" class="nav-link">COMPETITIONS</a>
+        <a href="gallary.html" class="nav-link">GALLERY</a>
       </div>
     </nav>
   </header>
@@ -427,21 +436,21 @@
 
     <div class="tier-label">TEAM MEMBERS</div>
     <div class="grid-members">
-      <div class="member-pill">Aarav Sharma</div>
-      <div class="member-pill">Aditya Maurya</div>
-      <div class="member-pill">Ananya Nair</div>
-      <div class="member-pill">Ayaan Raza</div>
-      <div class="member-pill">Devesh Pandey</div>
-      <div class="member-pill">Dhairya Patel</div>
-      <div class="member-pill">Heer Nirmal</div>
       <div class="member-pill">Hrishi Mehta</div>
-      <div class="member-pill">Ishaan Kulkarni</div>
-      <div class="member-pill">Kavya Joshi</div>
-      <div class="member-pill">Madhav Verma</div>
-      <div class="member-pill">Pranav Deshmukh</div>
-      <div class="member-pill">Riya Kapoor</div>
-      <div class="member-pill">Sneh Shah</div>
-      <div class="member-pill">Udayveer Singh Gill</div>
+      <div class="member-pill">Shrihari Deshpande</div>
+      <div class="member-pill">Aditya Dubey</div>
+      <div class="member-pill">Abhinav</div>
+      <div class="member-pill">Sneh Rupapara</div>
+      <div class="member-pill">Monish Shah</div>
+      <div class="member-pill">Shiv Bhatt</div>
+      <div class="member-pill">Arnav Dhakad</div>
+      <div class="member-pill">Ishan Kinalekar</div>
+      <div class="member-pill">Heer Shethia</div>
+      <div class="member-pill">Swarga Lakeshri</div>
+      <div class="member-pill">Ishita Manchanda</div>
+      <div class="member-pill">Rianna Mishra</div>
+      <div class="member-pill">Ananya Gupta</div>
+      <div class="member-pill">Pranjali Shenvi</div>
     </div>
   </main>
 

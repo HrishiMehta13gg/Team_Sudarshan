@@ -535,6 +535,104 @@
       color: var(--accent);
     }
 
+
+    .parts-categories {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .parts-category-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .parts-pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .discord-part-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px 6px 10px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--accent-dim);
+      background: var(--spec-bg);
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .discord-part-orb {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--part-color, var(--accent));
+      flex-shrink: 0;
+    }
+
+    .part-pill-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--part-color, var(--accent));
+    }
+
+    .cat-1 { --part-color: #D4AF37; }
+    .cat-2 { --part-color: #14B8A6; }
+    .cat-3 { --part-color: #6366F1; }
+    .cat-4 { --part-color: #F97316; }
+
+    [data-theme="light"] .cat-1 { --part-color: #9A7B2C; }
+
+    .modal-event-box {
+      background: var(--spec-bg);
+      border: 1px solid var(--accent-dim);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .modal-event-box .part-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .modal-event-box span:last-child {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .tba-notice {
+      background: var(--spec-bg);
+      border: 1.5px dashed var(--accent-dim);
+      border-radius: 14px;
+      padding: 20px 18px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
     /* Institutional NIDAR-Style Footer */
     footer {
       position: relative;
@@ -763,8 +861,12 @@
       </div>
       <h2 class="modal-title" id="modal-title"></h2>
       <p class="modal-brief" id="modal-brief"></p>
-      <div class="parts-heading">KEY PARTS &amp; SUBSYSTEMS</div>
-      <ul class="parts-list" id="modal-parts"></ul>
+      <div class="modal-event-box">
+        <span class="part-label">EVENT</span>
+        <span id="modal-event-name"></span>
+      </div>
+      <div class="parts-heading" id="modal-parts-heading">KEY PARTS</div>
+      <div id="modal-parts"></div>
     </div>
   </div>
 
@@ -902,51 +1004,80 @@
       });
     });
 
-    // Drone Profiles Data (edit image paths, briefs, and parts here)
+    // Drone Profiles Data
     const DRONE_DATA = {
       chakraview: {
         name: "ChakraView",
         event: "SPROS ISDC 2026 — Global Rank 11",
+        eventShort: "SPROS ISDC 2026",
         image: "YR1 - ISDC 26.jpeg",
         svgTitle: "CHAKRAVIEW",
         svgSub: "ISDC 2026",
         brief: "First-year multirotor platform developed by Team Sudarshan for the SPROS International Space Drone Challenge (ISDC) 2026, where the team secured Global Rank 11.",
-        parts: [
-          { label: "Event", value: "SPROS ISDC 2026" },
-          { label: "Airframe", value: "10-inch Multirotor Class (Carbon Fiber)" },
-          { label: "Flight Control & Telemetry", value: "Autonomous Navigation & Mission Planner" },
-          { label: "Landing Gear", value: "Custom 3D-Printed PETG Structure" }
+        ongoing: false,
+        categories: [
+          {
+            title: "1. Core Flight & Propulsion",
+            cls: "cat-1",
+            items: [
+              { label: "Frame", value: "S500 Quadcopter Frame (CF + glass-fiber reinforced nylon arms, high landing gear)" },
+              { label: "Flight Controller", value: "Pixhawk Pix6C Mini (ArduPilot firmware)" },
+              { label: "Motors", value: "4× DJI 920KV BLDC Motors" },
+              { label: "ESCs", value: "4× Ready-to-Sky 40A ESCs" },
+              { label: "Propellers", value: "1045 Propellers" }
+            ]
+          },
+          {
+            title: "2. Power System",
+            cls: "cat-2",
+            items: [
+              { label: "Battery", value: "2× 3S 4200mAh Li-Po (primary + swappable backup)" },
+              { label: "Power Distribution", value: "PM06 Power Distribution Module" },
+              { label: "Supporting Gear", value: "LiPo voltage tester, UBEC & battery charger" }
+            ]
+          },
+          {
+            title: "3. Control, Video & Navigation",
+            cls: "cat-3",
+            items: [
+              { label: "RC Link", value: "Skydroid H12 Pro (2.4 GHz TX/RX)" },
+              { label: "FPV Camera & VTX", value: "Skydroid C10 Pro (3-axis gimbal, 1080p 25fps)" },
+              { label: "Navigation", value: "GPS Module & Telemetry Module (≤ 3m GS antenna)" },
+              { label: "Onboard Sensors", value: "IMU (accel + gyro), barometer, magnetometer, voltage/current sensors" }
+            ]
+          },
+          {
+            title: "4. Mission Payloads & Safety",
+            cls: "cat-4",
+            items: [
+              { label: "Solar Cleaning Payload", value: "Suspended microfiber cloth wiper via nylon harness" },
+              { label: "Science Payload", value: "Environmental sensor module (temp, humidity, air pressure)" },
+              { label: "Safety Mechanism", value: "Hardware remote kill-switch wired to ESC power" }
+            ]
+          }
         ]
       },
       nidar: {
         name: "NIDAR Drone",
         event: "NIDAR 2026–27 (Drone Federation India)",
+        eventShort: "NIDAR 2026–27",
         image: "YR2 - NIDAR Drone.jpeg",
         svgTitle: "NIDAR DRONE",
         svgSub: "NIDAR 2026–27",
         brief: "Second-year autonomous UAV platform under active development for the National Innovation Challenge for Drone Application and Research (NIDAR 2026–27).",
-        parts: [
-          { label: "Event", value: "NIDAR 2026–27" },
-          { label: "Status", value: "In Development (2026–27 Season)" },
-          { label: "Avionics", value: "Autonomous Flight Controller & Telemetry" },
-          { label: "Structure", value: "Carbon Fiber & 3D-Printed PETG Mounts" }
-        ]
+        ongoing: true,
+        notice: "To be informed soon — event still ongoing."
       },
       deimos: {
         name: "Deimos",
         event: "SPROS ISDC 2027",
+        eventShort: "SPROS ISDC 2027",
         image: "YR2 - Deimos.jpeg",
         svgTitle: "DEIMOS",
         svgSub: "ISDC 2027",
-        brief: "Team Sudarshan's second-year autonomous space-drone platform engineered for SPROS ISDC 2027, featuring environmental sensing, enclosed payload drop mechanism, and onboard logging.",
-        parts: [
-          { label: "Flight Controller", value: "Holybro Pixhawk 6C Mini" },
-          { label: "Positioning", value: "M10 GPS Module" },
-          { label: "Environmental Sensors", value: "BME280 & Optical Dust Sensor (Sealed Air-Scoop Pod)" },
-          { label: "Data Logging", value: "ESP32 Onboard Logger" },
-          { label: "Payload Mechanism", value: "Enclosed Box with Retracting Floor" },
-          { label: "Landing Clearance", value: "150 mm PETG Landing Gear (Underslung Battery)" }
-        ]
+        brief: "Team Sudarshan's second-year autonomous space-drone platform under active development for SPROS ISDC 2027.",
+        ongoing: true,
+        notice: "To be informed soon — event still ongoing."
       }
     };
 
@@ -954,14 +1085,17 @@
     const closeBtn = document.getElementById('modal-close');
     const mImg = document.getElementById('modal-img');
     const mEvent = document.getElementById('modal-event');
+    const mEventName = document.getElementById('modal-event-name');
     const mTitle = document.getElementById('modal-title');
     const mBrief = document.getElementById('modal-brief');
+    const mPartsHeading = document.getElementById('modal-parts-heading');
     const mParts = document.getElementById('modal-parts');
 
     function openDrone(key) {
       const d = DRONE_DATA[key];
       if (!d) return;
       mEvent.textContent = d.event;
+      mEventName.textContent = d.eventShort || d.event;
       mTitle.textContent = d.name;
       mBrief.textContent = d.brief;
       mImg.alt = d.name;
@@ -970,9 +1104,28 @@
         this.src = makeDroneSVG(d.svgTitle, d.svgSub);
       };
       mImg.src = d.image;
-      mParts.innerHTML = d.parts.map(p =>
-        `<li><span class="part-label">${p.label}</span><span>${p.value}</span></li>`
-      ).join('');
+
+      if (d.ongoing) {
+        mPartsHeading.textContent = 'KEY PARTS & SUBSYSTEMS';
+        mParts.innerHTML = `<div class="tba-notice">${d.notice}</div>`;
+      } else {
+        mPartsHeading.textContent = 'KEY PARTS';
+        mParts.innerHTML = `<div class="parts-categories">` + d.categories.map(cat => `
+          <div>
+            <div class="parts-category-title">${cat.title}</div>
+            <div class="parts-pill-group">
+              ${cat.items.map(it => `
+                <span class="discord-part-pill ${cat.cls}" style="border-color: var(--part-color);">
+                  <span class="discord-part-orb"></span>
+                  <span class="part-pill-label">${it.label}:</span>
+                  <span>${it.value}</span>
+                </span>
+              `).join('')}
+            </div>
+          </div>
+        `).join('') + `</div>`;
+      }
+
       overlay.classList.add('open');
     }
 

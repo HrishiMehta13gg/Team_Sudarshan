@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sponsorship &amp; Partnerships | Team Sudarshan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="styles.css" as="style" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="topo-canvas"></canvas>
+
+  <header class="header-wrap" id="site-header"></header>
+
+  <main>
+    <h1 class="section-heading">SPONSORSHIP &amp; <span>PARTNERSHIPS</span></h1>
+    <div id="sponsors-root"></div>
+    <div class="modal-overlay" id="email-service-overlay" role="dialog" aria-modal="true" aria-labelledby="email-service-title">
+      <div class="email-service-modal">
+        <button class="modal-close" id="email-service-close" type="button" aria-label="Close email service picker">&times;</button>
+        <div class="card-kicker">PRE-FILLED INQUIRY READY</div>
+        <h2 class="card-heading" id="email-service-title">Choose Your Email Service</h2>
+        <p class="card-copy" id="email-service-summary"></p>
+        <div class="email-service-grid" id="email-service-links"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script defer src="data/site-data.js"></script>
+  <script defer src="script.js"></script>
+  <script>
+    function initSponsorsPage() {
+      const S = window.SPONSORS_DATA;
+      const root = document.getElementById('sponsors-root');
+      if (!S || !root) return;
+
+      function buildMailto(subject, body) {
+        return `mailto:${S.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      }
+
+      const defaultInquiryHref = buildMailto(
+        '[Sponsorship Inquiry] Team Sudarshan Collaboration',
+        'Hello Team Sudarshan,\n\nWe would like to connect regarding a Sponsorship or Technical Partnership.\n\nOrganization:\nContact Name:\nInquiry Track (Financial Sponsorship / Technical Partnership):\n\nMessage:\n'
+      );
+
+      const brochureHref = buildMailto(
+        S.brochure.emailSubject || '[Sponsorship Inquiry] Brochure Request - Team Sudarshan',
+        S.brochure.emailBody || 'Hello Team Sudarshan,\n\nPlease share your 2026-27 Sponsorship & Partnership Brochure.\n'
+      );
+
+      root.innerHTML = `
+        <section class="callout-banner">
+          <div class="callout-eyebrow">SPONSOR OR PARTNER WITH NMIMS MPSTME'S UAV TEAM</div>
+          <h2 class="callout-title">FUEL AUTONOMOUS AEROSPACE R&amp;D</h2>
+          <p class="callout-copy">${S.overview}</p>
+          <div class="action-row">
+            <a href="${defaultInquiryHref}" class="btn-primary">Sponsorship Inquiry &rarr;</a>
+            <a href="${brochureHref}" class="btn-outline">${S.brochure.label}</a>
+          </div>
+          <p class="muted-note" style="margin-top: 10px;">${S.brochure.note} Direct email: <a href="mailto:${S.contactEmail}" class="footer-email-link">${S.contactEmail}</a></p>
+        </section>
+
+        <h2 class="section-subhead">SPONSORSHIP VS. TECHNICAL PARTNERSHIP</h2>
+        <section class="support-modes-grid">
+          ${S.supportModes.map(mode => `
+            <article class="tier-card">
+              <div class="card-kicker">${mode.kicker || 'COLLABORATION TRACK'}</div>
+              <h3 class="card-heading">${mode.title}</h3>
+              <p class="card-copy">${mode.summary}</p>
+              <ul class="deliverables-list">
+                ${mode.examples.map(ex => `<li>${ex}</li>`).join('')}
+              </ul>
+              <div class="action-row" style="margin-top: auto; padding-top: 8px;">
+                <a href="${buildMailto(mode.mailSubject, mode.mailBody)}" class="btn-outline">${mode.ctaLabel || 'Sponsorship Inquiry'} &rarr;</a>
+              </div>
+            </article>
+          `).join('')}
+        </section>
+
+        <h2 class="section-subhead">SPONSORSHIP TIERS &amp; PARTNERSHIP TRACK</h2>
+        <section class="tiers-grid">
+          ${S.tiers.map(tier => {
+            const tierHref = buildMailto(
+              `[Sponsorship Inquiry - ${tier.name}] Team Sudarshan`,
+              `Hello Team Sudarshan,\n\nWe are interested in the ${tier.name} (${tier.commitment}) option.\n\nOrganization:\nContact Name:\n\nDetails:\n`
+            );
+            return `
+              <article class="tier-card">
+                <div class="comp-meta">
+                  <span class="comp-status">${tier.badge}</span>
+                  <span class="comp-result">${tier.commitment}</span>
+                </div>
+                <h3 class="card-heading">${tier.name}</h3>
+                <ul class="deliverables-list">
+                  ${tier.deliverables.map(d => `<li>${d}</li>`).join('')}
+                </ul>
+                <div class="action-row" style="margin-top: auto; padding-top: 8px;">
+                  <a href="${tierHref}" class="btn-outline">Inquire: ${tier.name} &rarr;</a>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </section>
+
+        <h2 class="section-subhead" id="sponsor-inquiry">SPONSORSHIP INQUIRY</h2>
+        <form class="ts-form" id="sponsor-form">
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="sp-org">Organization / Name</label>
+              <input class="form-input" id="sp-org" type="text" required placeholder="Company or Sponsor Name" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="sp-email">Contact Email</label>
+              <input class="form-input" id="sp-email" type="email" required placeholder="name@company.com" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="sp-type">Collaboration Track</label>
+              <select class="form-select" id="sp-type">
+                <option value="Title Sponsor">Financial Sponsorship — Title Sponsor</option>
+                <option value="Platinum Sponsor">Financial Sponsorship — Platinum Sponsor</option>
+                <option value="Gold Sponsor">Financial Sponsorship — Gold Sponsor</option>
+                <option value="Technical & In-Kind Partner">Technical Partnership — Hardware / Lab / Software</option>
+                <option value="General Sponsorship Inquiry">General Sponsorship Inquiry</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="sp-msg">Message / Sponsorship Tier or Partnership Details</label>
+            <textarea class="form-textarea" id="sp-msg" required placeholder="Share whether you are interested in financial sponsorship or hardware/software/fabrication partnership..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Open Sponsorship Inquiry Email</button>
+            <span class="form-status" id="sponsor-form-status" aria-live="polite"></span>
+          </div>
+        </form>
+      `;
+
+      const form = document.getElementById('sponsor-form');
+      const statusEl = document.getElementById('sponsor-form-status');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const emailOverlay = document.getElementById('email-service-overlay');
+      const emailCloseBtn = document.getElementById('email-service-close');
+      const emailSummary = document.getElementById('email-service-summary');
+      const emailLinks = document.getElementById('email-service-links');
+
+      function closeEmailModal() {
+        if (window.ModalManager) {
+          window.ModalManager.close(emailOverlay);
+        } else {
+          emailOverlay.classList.remove('open');
+        }
+      }
+
+      if (emailCloseBtn) emailCloseBtn.addEventListener('click', closeEmailModal);
+      if (emailOverlay) {
+        emailOverlay.addEventListener('click', (e) => {
+          if (e.target === emailOverlay) closeEmailModal();
+        });
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const org = document.getElementById('sp-org').value.trim();
+        const email = document.getElementById('sp-email').value.trim();
+        const type = document.getElementById('sp-type').value;
+        const msg = document.getElementById('sp-msg').value.trim();
+
+        const subject = `[Team Sudarshan Sponsorship Inquiry] ${type} — ${org}`;
+        const body = `Organization / Name: ${org}\nContact Email: ${email}\nCollaboration Track: ${type}\n\nMessage / Details:\n${msg}`;
+        const recipient = encodeURIComponent(S.contactEmail);
+        const encSubject = encodeURIComponent(subject);
+        const encBody = encodeURIComponent(body);
+
+        const providers = [
+          {
+            name: 'Gmail (Web)',
+            sub: 'Opens Gmail compose in a new tab',
+            href: `https://mail.google.com/mail/?view=cm&fs=1&to=${recipient}&su=${encSubject}&body=${encBody}`,
+            external: true
+          },
+          {
+            name: 'Outlook (Web)',
+            sub: 'Opens Outlook.com compose in a new tab',
+            href: `https://outlook.live.com/mail/0/deeplink/compose?to=${recipient}&subject=${encSubject}&body=${encBody}`,
+            external: true
+          },
+          {
+            name: 'Yahoo Mail',
+            sub: 'Opens Yahoo compose in a new tab',
+            href: `https://compose.mail.yahoo.com/?to=${recipient}&subject=${encSubject}&body=${encBody}`,
+            external: true
+          },
+          {
+            name: 'Default Mail App',
+            sub: `Opens your device mail app to ${S.contactEmail}`,
+            href: `mailto:${S.contactEmail}?subject=${encSubject}&body=${encBody}`,
+            external: false
+          }
+        ];
+
+        emailSummary.textContent = `Sending to ${S.contactEmail} for "${org}" (${type}). Choose how you'd like to compose:`;
+        emailLinks.innerHTML = providers.map(p => `
+          <a href="${p.href}" class="email-service-btn"${p.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>
+            <span class="email-service-name">${p.name}</span>
+            <span class="email-service-sub">${p.sub}</span>
+          </a>
+        `).join('');
+
+        emailLinks.querySelectorAll('.email-service-btn').forEach(a => {
+          a.addEventListener('click', () => {
+            statusEl.textContent = `Prepared inquiry for ${S.contactEmail}.`;
+            setTimeout(closeEmailModal, 120);
+          });
+        });
+
+        if (window.ModalManager) {
+          window.ModalManager.open(emailOverlay, submitBtn);
+        } else {
+          emailOverlay.classList.add('open');
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initSponsorsPage);
+    } else {
+      initSponsorsPage();
+    }
+  </script>
+</body>
+</html>

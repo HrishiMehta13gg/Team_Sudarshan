@@ -1,4 +1,16 @@
-/* Team Sudarshan — Shared Engine (Theme Toggle, Live 3D Topographical Background, Fallback Logo) */
+/* Team Sudarshan — Shared Engine (Layout Injection, Adaptive Low-Power Mode, Theme Toggle, Live 3D Topographical Background, Fallback Logo) */
+function isLowPowerDevice() {
+  return Boolean(
+    (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ||
+    (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4) ||
+    (navigator.deviceMemory > 0 && navigator.deviceMemory <= 4)
+  );
+}
+
+if (isLowPowerDevice() && document.body) {
+  document.body.classList.add('low-power-mode');
+}
+
 window.FALLBACK_LOGO = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
     <rect width="200" height="200" rx="100" fill="#0b0b0b"/>
@@ -46,6 +58,181 @@ function makeDroneSVG(title, subtitle) {
   `);
 }
 
+// Shared Header & Footer Injection
+function injectLayout() {
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  const navItems = [
+    { href: 'index.html', label: 'HOME' },
+    { href: 'about.html', label: 'ABOUT' },
+    { href: 'team.html', label: 'TEAM' },
+    { href: 'competitions.html', label: 'COMPETITIONS' },
+    { href: 'learn.html', label: 'LEARN' },
+    { href: 'join.html', label: 'JOIN' },
+    { href: 'gallary.html', label: 'GALLERY' },
+    { href: 'sponsors.html', label: 'SPONSORS', cta: true }
+  ];
+
+  const headerEl = document.getElementById('site-header');
+  if (headerEl) {
+    headerEl.innerHTML = `
+      <nav class="nav-pill" aria-label="Primary Navigation">
+        <a href="index.html" class="brand-lockup">
+          <img src="Team Sudarshan logo.svg" alt="Team Sudarshan Logo" class="brand-logo" onerror="this.onerror=null;this.src=window.FALLBACK_LOGO;" />
+          <span class="brand-divider"></span>
+          <span class="brand-title">Team Sudarshan</span>
+        </a>
+        <div class="nav-right">
+          <div class="nav-links">
+            ${navItems.map(item => `<a href="${item.href}" class="nav-link${item.cta ? ' nav-cta-sponsors' : ''}${item.href === currentPage ? ' active' : ''}">${item.label}</a>`).join('')}
+          </div>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Switch theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    `;
+  }
+
+  const footerEl = document.getElementById('site-footer');
+  if (footerEl) {
+    footerEl.innerHTML = `
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo-row">
+            <img src="Team Sudarshan logo.svg" alt="Team Sudarshan Emblem" onerror="this.onerror=null;this.src=window.FALLBACK_LOGO;" />
+            <h3>TEAM <span>SUDARSHAN</span></h3>
+          </div>
+          <p class="footer-tagline">
+            Empowering the next generation of uncrewed aerial systems, autonomous robotics, and AI-driven perception at SVKM's NMIMS MPSTME, Mumbai.
+          </p>
+          <div class="footer-actions">
+            <a href="sponsors.html" class="btn-outline footer-sponsor-link">Sponsor Us &rarr;</a>
+          </div>
+        </div>
+
+        <div class="footer-contact">
+          <div class="contact-item">
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <div>
+              <div class="contact-label">EMAIL</div>
+              <div class="contact-value"><a href="mailto:teamsudarshan.mpstme@gmail.com" class="footer-email-link">teamsudarshan.mpstme@gmail.com</a></div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <div>
+              <div class="contact-label">LOCATION</div>
+              <div class="contact-value">
+                SVKM's NMIMS Mukesh Patel School of Technology Management &amp; Engineering (MPSTME), Bhakti Vedant Swami Marg, Near Cooper Hospital, JVPD Scheme, Vile Parle (West), Mumbai, Maharashtra 400056, India
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 TEAM SUDARSHAN. ALL RIGHTS RESERVED.
+      </div>
+    `;
+  }
+}
+
+injectLayout();
+
+// Global Modal Focus Manager & Single Keyboard Listener (Escape + Tab Trap)
+window.ModalManager = (function () {
+  const OVERLAY_IDS = ['profile-overlay', 'drone-overlay', 'lightbox'];
+  const FOCUSABLE_SEL = 'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  let activeOverlay = null;
+  let lastTrigger = null;
+
+  function getOpenOverlay() {
+    if (activeOverlay && activeOverlay.classList.contains('open')) return activeOverlay;
+    for (const id of OVERLAY_IDS) {
+      const el = document.getElementById(id);
+      if (el && el.classList.contains('open')) return el;
+    }
+    return null;
+  }
+
+  function getFocusables(container) {
+    return Array.from(container.querySelectorAll(FOCUSABLE_SEL)).filter(
+      el => el.offsetParent !== null || el.getClientRects().length > 0
+    );
+  }
+
+  function open(overlayEl, triggerEl) {
+    if (!overlayEl) return;
+    lastTrigger = triggerEl || document.activeElement;
+    activeOverlay = overlayEl;
+    overlayEl.classList.add('open');
+    document.body.classList.add('modal-open');
+    requestAnimationFrame(() => {
+      const focusables = getFocusables(overlayEl);
+      if (focusables.length) focusables[0].focus();
+    });
+  }
+
+  function close(overlayEl, skipRestore) {
+    const target = overlayEl || getOpenOverlay();
+    if (target) target.classList.remove('open');
+    document.body.classList.remove('modal-open');
+    const trigger = lastTrigger;
+    activeOverlay = null;
+    lastTrigger = null;
+    if (!skipRestore && trigger && document.contains(trigger) && typeof trigger.focus === 'function') {
+      trigger.focus();
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    const openEl = getOpenOverlay();
+    if (!openEl) return;
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      close(openEl);
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      const focusables = getFocusables(openEl);
+      if (!focusables.length) {
+        e.preventDefault();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first || !openEl.contains(document.activeElement)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (document.activeElement === last || !openEl.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
+  });
+
+  return { open, close, getOpenOverlay };
+})();
+
 // Theme toggle with View Transitions radial circular wipe
 (function () {
   const themeToggle = document.getElementById('theme-toggle');
@@ -62,7 +249,7 @@ function makeDroneSVG(title, subtitle) {
       html.setAttribute('data-theme', next);
       try { localStorage.setItem('ts-theme', next); } catch (e) {}
     };
-    if (!document.startViewTransition) { applyTheme(); return; }
+    if (isLowPowerDevice() || !document.startViewTransition) { applyTheme(); return; }
 
     html.classList.add('theme-switching');
     const rect = themeToggle.getBoundingClientRect();
@@ -128,14 +315,36 @@ function makeDroneSVG(title, subtitle) {
   }
   function fbm(x, y, z) { return 0.65 * noise3D(x, y, z) + 0.25 * noise3D(x * 2.1, y * 2.1, z * 1.4) + 0.10 * noise3D(x * 4.2, y * 4.2, z * 1.8); }
   let w, h, cols, rows, field;
-  const cellSize = 18;
+  const lowPower = isLowPowerDevice();
+  const cellSize = lowPower ? 32 : 18;
   const levels = [];
   for (let v = -0.75; v <= 0.75; v += 0.095) levels.push(v);
-  function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; cols = Math.ceil(w / cellSize) + 2; rows = Math.ceil(h / cellSize) + 2; field = new Float32Array(cols * rows); }
+  function resize() {
+    const dpr = lowPower ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(w / cellSize) + 2;
+    rows = Math.ceil(h / cellSize) + 2;
+    field = new Float32Array(cols * rows);
+  }
   window.addEventListener('resize', resize); resize();
   function interp(a, b, valA, valB, iso) { const d = valB - valA; if (Math.abs(d) < 1e-6) return a; return a + ((iso - valA) / d) * (b - a); }
   let time = 0;
-  function render() {
+  let lastFrame = 0;
+  let rafId = null;
+  function render(now) {
+    if (document.hidden) {
+      rafId = null;
+      return;
+    }
+    if (lowPower && lastFrame && now - lastFrame < 33) {
+      rafId = requestAnimationFrame(render);
+      return;
+    }
+    lastFrame = now;
     time += 0.0016; ctx.clearRect(0, 0, w, h);
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
     const majorColor = isLight ? 'rgba(26, 43, 76, 0.11)' : 'rgba(184, 188, 194, 0.16)';
@@ -171,23 +380,39 @@ function makeDroneSVG(title, subtitle) {
       }
       ctx.stroke();
     }
-    requestAnimationFrame(render);
+    rafId = requestAnimationFrame(render);
   }
-  requestAnimationFrame(render);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    } else if (rafId === null) {
+      lastFrame = 0;
+      rafId = requestAnimationFrame(render);
+    }
+  });
+  if (!document.hidden) {
+    rafId = requestAnimationFrame(render);
+  }
 })();
 
 // Smooth client-side page swap for Firefox/browsers without cross-document View Transitions
 (function () {
   if (!window.location.protocol.startsWith('http')) return;
   document.addEventListener('click', async (e) => {
-    const link = e.target.closest('a.nav-link, a.brand-lockup, a.btn-primary, a.btn-outline');
+    const link = e.target.closest('a.nav-link, a.brand-lockup, a.btn-primary, a.btn-outline, a.comp-card-link, a.back-link, a.resource-item, a.footer-sponsor-link');
     if (!link || link.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const href = link.getAttribute('href');
-    if (!href || !href.endsWith('.html')) return;
+    if (!href) return;
+    let url;
+    try { url = new URL(href, window.location.href); } catch (_) { return; }
+    if (url.origin !== window.location.origin || !url.pathname.endsWith('.html')) return;
 
     e.preventDefault();
     try {
-      const res = await fetch(href);
+      const res = await fetch(url.href);
       if (!res.ok) { window.location.href = href; return; }
       const html = await res.text();
       const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -195,12 +420,19 @@ function makeDroneSVG(title, subtitle) {
       const curMain = document.querySelector('main');
       if (!nextMain || !curMain) { window.location.href = href; return; }
 
+      if (window.ModalManager) window.ModalManager.close(null, true);
+      if (typeof window.__pageCleanup === 'function') {
+        try { window.__pageCleanup(); } catch (_) {}
+        window.__pageCleanup = null;
+      }
+
       curMain.innerHTML = nextMain.innerHTML;
       document.title = doc.title;
       history.pushState({}, '', href);
 
+      const nextPage = window.location.pathname.split('/').pop() || 'index.html';
       document.querySelectorAll('.nav-link').forEach(a => {
-        a.classList.toggle('active', a.getAttribute('href') === href);
+        a.classList.toggle('active', a.getAttribute('href') === nextPage);
       });
 
       // Re-run inline page render scripts inside the fetched document
@@ -211,7 +443,7 @@ function makeDroneSVG(title, subtitle) {
         s.remove();
       });
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: isLowPowerDevice() ? 'auto' : 'smooth' });
     } catch (_) {
       window.location.href = href;
     }

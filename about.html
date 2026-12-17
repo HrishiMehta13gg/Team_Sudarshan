@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Team Sudarshan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="styles.css" as="style" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="topo-canvas"></canvas>
+
+  <header class="header-wrap" id="site-header"></header>
+
+  <main>
+    <h1 class="section-heading">ABOUT <span>TEAM SUDARSHAN</span></h1>
+    <div id="about-root"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script defer src="data/site-data.js"></script>
+  <script defer src="script.js"></script>
+  <script>
+    function initAboutPage() {
+      const A = window.ABOUT_DATA;
+      const root = document.getElementById('about-root');
+      if (!A || !root) return;
+
+      root.innerHTML = `
+        <section class="callout-banner">
+          <div class="callout-eyebrow">${A.mission.eyebrow}</div>
+          <h2 class="callout-title">${A.mission.headline}</h2>
+          <p class="callout-copy">${A.mission.summary}</p>
+          <div class="highlights-row">
+            ${A.mission.highlights.map(h => `
+              <div class="highlight-stat">
+                <div class="highlight-stat-label">${h.label}</div>
+                <div class="highlight-stat-value">${h.value}</div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <h2 class="section-subhead">ENGINEERING SUBSYSTEMS</h2>
+        <section class="subsystems-grid" aria-label="Team Sudarshan Subsystems">
+          ${A.subsystems.map(sub => `
+            <article class="subsystem-card">
+              <div class="card-kicker">${sub.leadRole}</div>
+              <h3 class="card-heading">${sub.name}</h3>
+              <p class="card-copy">${sub.description}</p>
+              <div class="parts-pill-group">
+                ${sub.tools.map(t => `
+                  <span class="discord-part-pill ${sub.cls}" style="border-color: var(--part-color);">
+                    <span class="discord-part-orb"></span>
+                    <span>${t}</span>
+                  </span>
+                `).join('')}
+              </div>
+            </article>
+          `).join('')}
+        </section>
+
+        <h2 class="section-subhead">FLIGHT LOG &amp; R&amp;D MILESTONES</h2>
+        <section class="timeline-list" aria-label="Flight Log and R&D Timeline">
+          ${A.flightLog.map(entry => `
+            <article class="timeline-item">
+              <div class="timeline-meta">
+                <span class="timeline-date">${entry.date}</span>
+                <span class="timeline-tag">${entry.tag}</span>
+              </div>
+              <h3 class="timeline-title">${entry.title}</h3>
+              <p class="timeline-detail">${entry.detail}</p>
+            </article>
+          `).join('')}
+        </section>
+      `;
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAboutPage);
+    } else {
+      initAboutPage();
+    }
+  </script>
+</body>
+</html>

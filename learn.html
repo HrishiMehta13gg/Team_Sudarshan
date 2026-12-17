@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drone Engineering Guide | Team Sudarshan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="styles.css" as="style" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="topo-canvas"></canvas>
+
+  <header class="header-wrap" id="site-header"></header>
+
+  <main>
+    <h1 class="section-heading">HOW A <span>DRONE WORKS</span></h1>
+    <aside class="altitude-bar" id="altitude-bar" aria-label="Chapter Altitude Navigation"></aside>
+    <div id="learn-book-root"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script defer src="data/site-data.js"></script>
+  <script defer src="script.js"></script>
+  <script>
+    function initLearnBookPage() {
+      const L = window.DRONE_BASICS_DATA;
+      const root = document.getElementById('learn-book-root');
+      const altBar = document.getElementById('altitude-bar');
+      if (!L || !L.chapters || !root || !altBar) return;
+
+      function extractYoutubeEmbedUrl(raw) {
+        if (!raw) return '';
+        const val = String(raw).trim();
+        if (!val) return '';
+        let id = '';
+        if (/^[a-zA-Z0-9_-]{11}$/.test(val)) {
+          id = val;
+        } else {
+          const m = val.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+          if (m) id = m[1];
+        }
+        return id ? `https://www.youtube-nocookie.com/embed/${id}` : '';
+      }
+
+      function renderImageSlot(imgData) {
+        if (imgData && imgData.src) {
+          return `
+            <div class="media-slot-card">
+              <div class="media-slot-frame">
+                <img src="${imgData.src}" alt="${imgData.alt || ''}" loading="lazy" onerror="this.remove();" />
+                <span class="media-slot-badge">PHOTO / DIAGRAM SLOT</span>
+                <span class="media-slot-hint">Place image at <code>${imgData.src}</code></span>
+              </div>
+              <div class="media-slot-caption">${imgData.caption || ''}</div>
+            </div>
+          `;
+        }
+        return `
+          <div class="media-slot-card">
+            <div class="media-slot-frame">
+              <span class="media-slot-badge">PHOTO / DIAGRAM SLOT</span>
+              <span class="media-slot-hint">Set <code>media.image.src</code> in <code>data/site-data.js</code> to display a diagram or team photo here.</span>
+            </div>
+            <div class="media-slot-caption">${(imgData && imgData.caption) || ''}</div>
+          </div>
+        `;
+      }
+
+      function renderVideoSlot(videoData) {
+        const embedUrl = extractYoutubeEmbedUrl(videoData && (videoData.youtubeUrl || videoData.youtubeId));
+        if (embedUrl) {
+          return `
+            <div class="media-slot-card">
+              <div class="media-slot-frame">
+                <iframe src="${embedUrl}" title="${(videoData && videoData.title) || 'YouTube demonstration'}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+              </div>
+              <div class="media-slot-caption">${(videoData && videoData.caption) || ''}</div>
+            </div>
+          `;
+        }
+        return `
+          <div class="media-slot-card">
+            <div class="media-slot-frame">
+              <span class="media-slot-badge">VIDEO DEMO SLOT</span>
+              <span class="media-slot-hint">Set <code>media.video.youtubeUrl</code> in <code>data/site-data.js</code> to embed a YouTube demonstration.</span>
+            </div>
+            <div class="media-slot-caption">${(videoData && videoData.caption) || ''}</div>
+          </div>
+        `;
+      }
+
+      altBar.innerHTML = `
+        <div class="altitude-header">
+          <span>ALTITUDE</span>
+          <span>CH 01–0${L.chapters.length}</span>
+        </div>
+        <nav class="altitude-track" aria-label="Guide Chapters">
+          ${L.chapters.map((ch, idx) => `
+            <a href="#${ch.id}" class="altitude-item${idx === 0 ? ' active' : ''}" data-chapter-target="${ch.id}">
+              <span class="altitude-tick" aria-hidden="true"></span>
+              <span class="altitude-dot" aria-hidden="true"></span>
+              <span class="altitude-code">CH ${ch.num}</span>
+              <span class="altitude-label">${ch.shortLabel}</span>
+            </a>
+          `).join('')}
+        </nav>
+      `;
+
+      root.innerHTML = `
+        <div class="book-column">
+          <p class="book-lead">${L.lead}</p>
+          ${L.chapters.map(ch => `
+            <article class="book-chapter" id="${ch.id}">
+              <header class="book-chapter-header">
+                <div class="book-chapter-num">CHAPTER ${ch.num}</div>
+                <h2 class="book-chapter-title">${ch.title}</h2>
+                <p class="book-chapter-subtitle">${ch.subtitle}</p>
+              </header>
+
+              ${ch.sections.map(sec => `
+                <section class="book-section">
+                  <h3 class="book-subheading">${sec.heading}</h3>
+                  ${sec.paragraphs.map(p => `<p class="book-prose">${p}</p>`).join('')}
+                  ${sec.table ? `
+                    <div class="book-table-wrap">
+                      <table class="book-table">
+                        <thead>
+                          <tr>${sec.table.headers.map(h => `<th>${h}</th>`).join('')}</tr>
+                        </thead>
+                        <tbody>
+                          ${sec.table.rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}
+                        </tbody>
+                      </table>
+                    </div>
+                  ` : ''}
+                  ${sec.tip ? `
+                    <div class="basics-tip">
+                      <strong>${sec.tip.label}:</strong> ${sec.tip.text}
+                    </div>
+                  ` : ''}
+                </section>
+              `).join('')}
+
+              <div class="book-media-grid">
+                ${renderImageSlot(ch.media && ch.media.image)}
+                ${renderVideoSlot(ch.media && ch.media.video)}
+              </div>
+
+              <div class="chapter-credits">
+                <span class="chapter-credits-label">Credits:</span>
+                <span>${ch.credits || 'Team Sudarshan'}</span>
+              </div>
+            </article>
+          `).join('')}
+
+          ${L.pageCredits ? `
+            <section class="page-credits-box" aria-label="Credits and Attribution">
+              <div class="card-kicker">ATTRIBUTION &amp; RESOURCES</div>
+              <h2 class="card-heading">${L.pageCredits.heading}</h2>
+              <p class="card-copy">${L.pageCredits.body}</p>
+            </section>
+          ` : ''}
+
+          <section class="callout-banner learn-join-cta" id="learn-join-cta" aria-label="Join Team Sudarshan">
+            <div class="callout-eyebrow">${(window.RECRUITMENT_DATA && window.RECRUITMENT_DATA.recruitmentOpen) ? 'RECRUITMENT OPEN • 2026–2027' : 'GET INVOLVED AT NMIMS MPSTME'}</div>
+            <h2 class="callout-title">READY TO BUILD &amp; FLY? JOIN US</h2>
+            <p class="callout-copy">
+              ${(window.RECRUITMENT_DATA && window.RECRUITMENT_DATA.fresherNote) || 'No prior drone experience is required—bring curiosity, consistency, and the willingness to learn hands-on across Avionics, Electronics, Manufacturing, or SMDC.'}
+            </p>
+            <div class="action-row">
+              <a href="join.html" class="btn-primary">Join Team Sudarshan &rarr;</a>
+              <a href="team.html" class="btn-outline">Meet the Team</a>
+            </div>
+          </section>
+        </div>
+      `;
+
+      const navLinks = Array.from(altBar.querySelectorAll('.altitude-item'));
+      const chapterEls = L.chapters.map(ch => document.getElementById(ch.id)).filter(Boolean);
+
+      function scrollToChapter(targetId) {
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+        setActiveChapter(targetId);
+        const lowPower = typeof isLowPowerDevice === 'function' && isLowPowerDevice();
+        targetEl.scrollIntoView({ behavior: lowPower ? 'auto' : 'smooth', block: 'start' });
+      }
+
+      let activeChapterId = chapterEls[0] ? chapterEls[0].id : '';
+      function setActiveChapter(id) {
+        if (!id || id === activeChapterId) return;
+        activeChapterId = id;
+        navLinks.forEach(a => {
+          const isMatch = a.dataset.chapterTarget === id;
+          a.classList.toggle('active', isMatch);
+          if (isMatch && window.innerWidth <= 1180) {
+            a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'auto' });
+          }
+        });
+      }
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          scrollToChapter(link.dataset.chapterTarget);
+        });
+      });
+
+      let observer = null;
+      if ('IntersectionObserver' in window && chapterEls.length) {
+        observer = new IntersectionObserver((entries) => {
+          const visible = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          if (visible.length) {
+            setActiveChapter(visible[0].target.id);
+          }
+        }, {
+          rootMargin: '-22% 0px -55% 0px',
+          threshold: [0.05, 0.25, 0.5]
+        });
+        chapterEls.forEach(el => observer.observe(el));
+      }
+
+      let scrollTicking = false;
+      function onScroll() {
+        if (!document.getElementById('altitude-bar')) {
+          cleanup();
+          return;
+        }
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          scrollTicking = false;
+          const anchor = window.innerHeight * 0.3;
+          const tops = chapterEls.map(el => ({ id: el.id, top: el.getBoundingClientRect().top }));
+          let currentId = tops.length ? tops[0].id : '';
+          for (const item of tops) {
+            if (item.top <= anchor) currentId = item.id;
+          }
+          if (currentId) setActiveChapter(currentId);
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      function cleanup() {
+        if (observer) {
+          observer.disconnect();
+          observer = null;
+        }
+        window.removeEventListener('scroll', onScroll);
+      }
+
+      window.__pageCleanup = cleanup;
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initLearnBookPage);
+    } else {
+      initLearnBookPage();
+    }
+  </script>
+</body>
+</html>

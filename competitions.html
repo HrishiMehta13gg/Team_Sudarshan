@@ -7,104 +7,201 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="styles.css" as="style" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .comp-card-btn {
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      font: inherit;
+    }
+    .drone-inline-hero {
+      width: 100%;
+      max-height: 360px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--accent-dim);
+      background: var(--img-bg);
+      margin: 18px 0 22px;
+    }
+    .drone-inline-hero img {
+      width: 100%;
+      height: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+  </style>
 </head>
 <body>
   <canvas id="topo-canvas"></canvas>
 
-  <header class="header-wrap">
-    <nav class="nav-pill" aria-label="Primary Navigation">
-      <a href="index.html" class="brand-lockup">
-        <img src="Team Sudarshan logo.svg" alt="Team Sudarshan Logo" class="brand-logo" onerror="this.onerror=null;this.src=window.FALLBACK_LOGO;" />
-        <span class="brand-divider"></span>
-        <span class="brand-title">Team Sudarshan</span>
-      </a>
-      <div class="nav-right">
-        <div class="nav-links">
-          <a href="index.html" class="nav-link">HOME</a>
-          <a href="team.html" class="nav-link">MEET THE TEAM</a>
-          <a href="drones.html" class="nav-link">DRONES</a>
-          <a href="competitions.html" class="nav-link active">COMPETITIONS</a>
-          <a href="gallary.html" class="nav-link">GALLERY</a>
-        </div>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Switch theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-      </div>
-    </nav>
-  </header>
+  <header class="header-wrap" id="site-header"></header>
 
   <main>
-    <h1 class="section-heading">OUR <span>COMPETITIONS</span></h1>
-    <div id="competitions-root"></div>
+    <div id="competitions-view">
+      <h1 class="section-heading">OUR <span>COMPETITIONS</span></h1>
+      <div id="competitions-root"></div>
+    </div>
+
+    <div id="competition-detail-view" hidden>
+      <button type="button" id="back-to-competitions" class="back-link back-btn">&larr; Back to Competitions</button>
+      <div id="competition-detail-root"></div>
+    </div>
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <div class="footer-logo-row">
-          <img src="Team Sudarshan logo.svg" alt="Team Sudarshan Emblem" onerror="this.onerror=null;this.src=window.FALLBACK_LOGO;" />
-          <h3>TEAM <span>SUDARSHAN</span></h3>
-        </div>
-        <p class="footer-tagline">
-          Empowering the next generation of uncrewed aerial systems, autonomous robotics, and AI-driven perception at SVKM's NMIMS MPSTME, Mumbai.
-        </p>
-      </div>
+  <footer id="site-footer"></footer>
 
-      <div class="footer-contact">
-        <div class="contact-item">
-          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <rect x="2" y="4" width="20" height="16" rx="2" />
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-          </svg>
-          <div>
-            <div class="contact-label">EMAIL</div>
-            <div class="contact-value">teamsudarshan.mpstme@gmail.com</div>
-          </div>
-        </div>
-
-        <div class="contact-item">
-          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-            <circle cx="12" cy="10" r="3" />
-          </svg>
-          <div>
-            <div class="contact-label">LOCATION</div>
-            <div class="contact-value">
-              SVKM's NMIMS Mukesh Patel School of Technology Management &amp; Engineering (MPSTME), Bhakti Vedant Swami Marg, Near Cooper Hospital, JVPD Scheme, Vile Parle (West), Mumbai, Maharashtra 400056, India
-            </div>
-          </div>
-        </div>
-
-        <div class="contact-item">
-          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-          </svg>
-          <div>
-            <div class="contact-label">PHONE</div>
-            <div class="contact-value">+91 98200 00000</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      &copy; 2026 TEAM SUDARSHAN. ALL RIGHTS RESERVED.
-    </div>
-  </footer>
-
-  <script src="data/site-data.js"></script>
-  <script src="script.js"></script>
+  <script defer src="data/site-data.js"></script>
+  <script defer src="script.js"></script>
   <script>
-    (function () {
-      const root = document.getElementById('competitions-root');
-      root.innerHTML = window.COMPETITIONS_DATA.map(yr => `
+    function initCompetitionsPage() {
+      const groups = window.COMPETITIONS_DATA || [];
+      const droneItems = (window.DRONE_DATA && window.DRONE_DATA.items) || {};
+      const listView = document.getElementById('competitions-view');
+      const detailView = document.getElementById('competition-detail-view');
+      const listRoot = document.getElementById('competitions-root');
+      const detailRoot = document.getElementById('competition-detail-root');
+      const backBtn = document.getElementById('back-to-competitions');
+
+      if (!listRoot || !detailRoot || !groups.length) return;
+
+      const allItems = [];
+      groups.forEach(yr => {
+        (yr.items || []).forEach(item => {
+          allItems.push({ ...item, yearGroup: yr.title, yearBadge: yr.badge });
+        });
+      });
+
+      function renderDroneSection(drone) {
+        if (!drone) return '';
+        const partsHtml = drone.ongoing
+          ? `<div class="tba-notice">${drone.notice}</div>`
+          : `<div class="parts-categories">
+              ${(drone.categories || []).map(cat => `
+                <div>
+                  <div class="parts-category-title">${cat.title}</div>
+                  <div class="parts-pill-group">
+                    ${(cat.items || []).map(it => `
+                      <span class="discord-part-pill ${cat.cls}" style="border-color: var(--part-color);">
+                        <span class="discord-part-orb"></span>
+                        <span class="part-pill-label">${it.label}:</span>
+                        <span>${it.value}</span>
+                      </span>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>`;
+
+        return `
+          <section class="detail-section">
+            <div class="card-kicker">ABOUT THE DRONE WE USED</div>
+            <h2 class="card-heading">${drone.name}</h2>
+            <div class="modal-event-pill"><span>${drone.event}</span></div>
+            <div class="drone-inline-hero">
+              <img
+                src="${drone.image}"
+                alt="${drone.name}"
+                onerror="this.onerror=null;this.src=makeDroneSVG('${drone.svgTitle}', '${drone.svgSub}');"
+              />
+            </div>
+            <p class="card-copy" style="margin-bottom: 22px;">${drone.brief}</p>
+            <div class="parts-heading">${drone.ongoing ? 'PLATFORM STATUS' : 'KEY PARTS'}</div>
+            ${partsHtml}
+          </section>
+        `;
+      }
+
+      function showList(updateUrl) {
+        detailView.hidden = true;
+        listView.hidden = false;
+        document.title = 'Competitions | Team Sudarshan';
+        if (updateUrl) {
+          const url = new URL(window.location.href);
+          url.searchParams.delete('id');
+          history.pushState({}, '', url.pathname + url.search);
+        }
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      function showDetail(compId, updateUrl) {
+        const comp = allItems.find(c => c.id === compId);
+        if (!comp) {
+          showList(false);
+          return;
+        }
+
+        const pdf = comp.missionStatementPdf || null;
+        const drone = comp.droneKey ? droneItems[comp.droneKey] : null;
+
+        detailRoot.innerHTML = `
+          <div class="detail-shell">
+            <section class="detail-header">
+              <div class="comp-meta">
+                <span class="comp-status">${comp.yearGroup} &bull; ${comp.year}</span>
+                <span class="comp-result ${comp.status === 'active' ? 'status-active' : 'status-competed'}">${comp.result}</span>
+              </div>
+              <h1 class="detail-title">${comp.name}</h1>
+              <p class="callout-copy">${comp.overview || comp.desc}</p>
+            </section>
+
+            <section class="detail-section">
+              <div class="card-kicker">CHALLENGE BRIEF</div>
+              <h2 class="card-heading">Problem Statement</h2>
+              <p class="card-copy">${comp.problemStatement || comp.desc}</p>
+            </section>
+
+            ${pdf && pdf.path ? `
+              <section class="detail-section">
+                <div class="pdf-preview-head">
+                  <div>
+                    <div class="card-kicker">OFFICIAL ORGANIZER DOCUMENT</div>
+                    <h2 class="card-heading">${pdf.title || 'Mission Statement PDF'}</h2>
+                  </div>
+                  <a href="${pdf.path}" target="_blank" rel="noopener" class="btn-outline">Open Full PDF &rarr;</a>
+                </div>
+                <div class="pdf-viewer-wrap">
+                  <object data="${pdf.path}" type="application/pdf" class="pdf-viewer-frame">
+                    <div class="pdf-fallback">
+                      <span class="media-slot-badge">MISSION STATEMENT PDF SLOT</span>
+                      <p>Drop the official organizer PDF at <code>${pdf.path}</code> to preview it directly inside this viewer.</p>
+                      <a href="${pdf.path}" target="_blank" rel="noopener" class="btn-outline">Open Full PDF</a>
+                    </div>
+                  </object>
+                </div>
+              </section>
+            ` : ''}
+
+            ${renderDroneSection(drone)}
+          </div>
+        `;
+
+        listView.hidden = true;
+        detailView.hidden = false;
+        document.title = `${comp.name} | Team Sudarshan`;
+
+        if (updateUrl) {
+          const url = new URL(window.location.href);
+          url.searchParams.set('id', comp.id);
+          history.pushState({ compId: comp.id }, '', url.pathname + url.search);
+        }
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      listRoot.innerHTML = groups.map(yr => `
         <section class="year-section">
           <div class="year-header">
             <h2 class="year-title">${yr.title}</h2>
@@ -112,19 +209,42 @@
             <span class="year-badge">${yr.badge}</span>
           </div>
           <div class="comp-grid">
-            ${yr.items.map(c => `
-              <article class="comp-card">
+            ${(yr.items || []).map(c => `
+              <button type="button" class="comp-card comp-card-link comp-card-btn" data-comp-id="${c.id}">
                 <div class="comp-meta">
                   <span class="comp-status">${c.year}</span>
-                  <span class="comp-result">${c.result}</span>
+                  <span class="comp-result ${c.status === 'active' ? 'status-active' : 'status-competed'}">${c.result}</span>
                 </div>
                 <h3 class="comp-name">${c.name}</h3>
                 <p class="comp-desc">${c.desc}</p>
-              </article>`).join('')}
+                <span class="comp-card-cta">View Mission &amp; Drone &rarr;</span>
+              </button>
+            `).join('')}
           </div>
         </section>
       `).join('');
-    })();
+
+      listRoot.querySelectorAll('[data-comp-id]').forEach(btn => {
+        btn.addEventListener('click', () => showDetail(btn.dataset.compId, true));
+      });
+
+      if (backBtn) {
+        backBtn.addEventListener('click', () => showList(true));
+      }
+
+      const initialId = new URLSearchParams(window.location.search).get('id');
+      if (initialId) {
+        showDetail(initialId, false);
+      } else {
+        showList(false);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initCompetitionsPage);
+    } else {
+      initCompetitionsPage();
+    }
   </script>
 </body>
 </html>

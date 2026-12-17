@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join Us | Team Sudarshan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="styles.css" as="style" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="topo-canvas"></canvas>
+
+  <header class="header-wrap" id="site-header"></header>
+
+  <main>
+    <h1 class="section-heading">JOIN <span>TEAM SUDARSHAN</span></h1>
+    <div id="join-root"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script defer src="data/site-data.js"></script>
+  <script defer src="script.js"></script>
+  <script>
+    function initJoinPage() {
+      const R = window.RECRUITMENT_DATA;
+      const root = document.getElementById('join-root');
+      if (!R || !root) return;
+
+      const isOpen = Boolean(R.recruitmentOpen);
+      const stateCopy = isOpen ? R.openStatus : R.closedStatus;
+
+      root.innerHTML = `
+        <section class="status-banner ${isOpen ? 'status-open' : 'status-closed'}">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>${stateCopy.badge}</span>
+          </div>
+          <h2 class="callout-title">${stateCopy.headline}</h2>
+          <p class="callout-copy">${stateCopy.summary}</p>
+          <div class="basics-tip" style="margin-top: 16px;">
+            <strong>Freshers Welcome:</strong> ${R.fresherNote}
+          </div>
+        </section>
+
+        <h2 class="section-subhead">3-STEP RECRUITMENT TIMELINE</h2>
+        <section class="timeline-list" aria-label="Recruitment Process">
+          ${R.timeline.map(step => `
+            <article class="timeline-item">
+              <div class="timeline-meta">
+                <span class="timeline-date">STEP ${step.step}</span>
+                <span class="timeline-tag">${step.title}</span>
+              </div>
+              <h3 class="timeline-title">${step.title}</h3>
+              <p class="timeline-detail">${step.detail}</p>
+            </article>
+          `).join('')}
+        </section>
+
+        <h2 class="section-subhead">AVAILABLE SUBSYSTEM TRACKS</h2>
+        <section class="tracks-grid" aria-label="Subsystem Tracks">
+          ${R.tracks.map(t => `
+            <article class="track-card">
+              <div class="card-kicker">SUBSYSTEM TRACK</div>
+              <h3 class="card-heading">${t.name}</h3>
+              <p class="card-copy">${t.focus}</p>
+              <div class="basics-box"><strong>What you'll learn:</strong> ${t.skillsLearned}</div>
+            </article>
+          `).join('')}
+        </section>
+
+        <h2 class="section-subhead">${isOpen ? 'APPLICATION FORM' : 'GET NOTIFIED WHEN APPLICATIONS OPEN'}</h2>
+        <form class="ts-form" id="join-form">
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="jn-name">Full Name</label>
+              <input class="form-input" id="jn-name" type="text" required placeholder="Your full name" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="jn-email">NMIMS / Personal Email</label>
+              <input class="form-input" id="jn-email" type="email" required placeholder="you@nmims.edu.in" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="jn-year">Academic Year &amp; Branch</label>
+              <input class="form-input" id="jn-year" type="text" required placeholder="e.g., 1st Year B.Tech EXTC" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="jn-track">Preferred Subsystem</label>
+              <select class="form-select" id="jn-track">
+                ${R.tracks.map(t => `<option value="${t.name}">${t.name}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="jn-why">${isOpen ? 'Why do you want to join Team Sudarshan?' : 'Preferred track & note (optional)'}</label>
+            <textarea class="form-textarea" id="jn-why" ${isOpen ? 'required' : ''} placeholder="Tell us what excites you about drones, robotics, or building hardware/software..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">${stateCopy.ctaLabel}</button>
+            <span class="form-status" id="join-form-status" aria-live="polite"></span>
+          </div>
+        </form>
+      `;
+
+      const form = document.getElementById('join-form');
+      const statusEl = document.getElementById('join-form-status');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('jn-name').value.trim();
+        const email = document.getElementById('jn-email').value.trim();
+        const year = document.getElementById('jn-year').value.trim();
+        const track = document.getElementById('jn-track').value;
+        const why = document.getElementById('jn-why').value.trim();
+
+        const modeLabel = isOpen ? 'Recruitment Application' : 'Recruitment Waitlist';
+        const subject = encodeURIComponent(`[${modeLabel} - ${track}] ${name}`);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nYear & Branch: ${year}\nPreferred Subsystem: ${track}\n\nNote:\n${why || 'Notify me when induction opens.'}`);
+        statusEl.textContent = 'Opening email draft to teamsudarshan.mpstme@gmail.com...';
+        window.location.href = `mailto:teamsudarshan.mpstme@gmail.com?subject=${subject}&body=${body}`;
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initJoinPage);
+    } else {
+      initJoinPage();
+    }
+  </script>
+</body>
+</html>

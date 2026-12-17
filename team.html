@@ -7,45 +7,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="styles.css" as="style" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <canvas id="topo-canvas"></canvas>
 
-  <header class="header-wrap">
-    <nav class="nav-pill" aria-label="Primary Navigation">
-      <a href="index.html" class="brand-lockup">
-        <img src="Team Sudarshan logo.svg" alt="Team Sudarshan Logo" class="brand-logo" onerror="this.onerror=null;this.src=window.FALLBACK_LOGO;" />
-        <span class="brand-divider"></span>
-        <span class="brand-title">Team Sudarshan</span>
-      </a>
-      <div class="nav-right">
-        <div class="nav-links">
-          <a href="index.html" class="nav-link">HOME</a>
-          <a href="team.html" class="nav-link active">MEET THE TEAM</a>
-          <a href="drones.html" class="nav-link">DRONES</a>
-          <a href="competitions.html" class="nav-link">COMPETITIONS</a>
-          <a href="gallary.html" class="nav-link">GALLERY</a>
-        </div>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Switch theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-      </div>
-    </nav>
-  </header>
+  <header class="header-wrap" id="site-header"></header>
 
   <main>
     <h1 class="section-heading">MEET <span>THE TEAM</span></h1>
     <div id="team-root"></div>
     <div class="profile-overlay" id="profile-overlay" role="dialog" aria-modal="true" aria-labelledby="profile-name">
     <div class="profile-modal">
-      <button class="profile-close" id="profile-close" aria-label="Close profile">&times;</button>
+      <button class="profile-close" id="profile-close" type="button" aria-label="Close profile">&times;</button>
       <div class="profile-pic-box">
         <img id="profile-photo" src="" alt="" />
       </div>
@@ -80,95 +55,37 @@
   </div>
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <div class="footer-logo-row">
-          <img src="Team Sudarshan logo.svg" alt="Team Sudarshan Emblem" onerror="this.onerror=null;this.src=window.FALLBACK_LOGO;" />
-          <h3>TEAM <span>SUDARSHAN</span></h3>
-        </div>
-        <p class="footer-tagline">
-          Empowering the next generation of uncrewed aerial systems, autonomous robotics, and AI-driven perception at SVKM's NMIMS MPSTME, Mumbai.
-        </p>
-      </div>
+  <footer id="site-footer"></footer>
 
-      <div class="footer-contact">
-        <div class="contact-item">
-          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <rect x="2" y="4" width="20" height="16" rx="2" />
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-          </svg>
-          <div>
-            <div class="contact-label">EMAIL</div>
-            <div class="contact-value">teamsudarshan.mpstme@gmail.com</div>
-          </div>
-        </div>
-
-        <div class="contact-item">
-          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-            <circle cx="12" cy="10" r="3" />
-          </svg>
-          <div>
-            <div class="contact-label">LOCATION</div>
-            <div class="contact-value">
-              SVKM's NMIMS Mukesh Patel School of Technology Management &amp; Engineering (MPSTME), Bhakti Vedant Swami Marg, Near Cooper Hospital, JVPD Scheme, Vile Parle (West), Mumbai, Maharashtra 400056, India
-            </div>
-          </div>
-        </div>
-
-        <div class="contact-item">
-          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-          </svg>
-          <div>
-            <div class="contact-label">PHONE</div>
-            <div class="contact-value">+91 98200 00000</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      &copy; 2026 TEAM SUDARSHAN. ALL RIGHTS RESERVED.
-    </div>
-  </footer>
-
-  <script src="data/site-data.js"></script>
-  <script src="script.js"></script>
+  <script defer src="data/site-data.js"></script>
+  <script defer src="script.js"></script>
   <script>
-    (function () {
+    function initTeamPage() {
       const T = window.TEAM_DATA;
       const root = document.getElementById('team-root');
+      if (!T || !root) return;
+
+      const groups = ['All', 'Leadership & Heads', 'Executives', 'Alumni'];
+      let activeGroup = 'All';
+      let query = '';
+
       root.innerHTML = `
-        <div class="tier-label">CORE LEADERSHIP</div>
-        <div class="grid-2">
-          ${T.coreLeadership.map(p => `
-            <div class="team-card clickable-person" data-person="${p.name}">
-              <div class="card-role">${p.roleLabel}</div>
-              <div class="card-name">${p.name}</div>
-            </div>`).join('')}
-        </div>
-        <div style="margin-top: 32px;">
-          <div class="team-card advisor-card clickable-person" data-person="${T.advisor.name}">
-            <div class="card-role">${T.advisor.roleLabel}</div>
-            <div class="card-name">${T.advisor.name}</div>
-            <div class="card-sub">${T.advisor.sub}</div>
+        <div class="search-filter-bar" aria-label="Filter team members">
+          <div class="search-input-wrap">
+            <input type="search" id="team-search" class="search-input" placeholder="Search members by name, role, year, or branch..." aria-label="Search team members" />
+            <button type="button" id="team-search-clear" class="search-clear-btn" hidden>Clear</button>
+          </div>
+          <div class="filter-bar" id="team-filters" role="tablist" aria-label="Team groups">
+            ${groups.map(g => `<button type="button" class="filter-btn${g === 'All' ? ' active' : ''}" data-group="${g}">${g}</button>`).join('')}
           </div>
         </div>
-        <div class="tier-label">DEPARTMENT HEADS</div>
-        <div class="grid-4">
-          ${T.departmentHeads.map(p => `
-            <div class="team-card clickable-person" data-person="${p.name}">
-              <div class="card-role">${p.roleLabel}</div>
-              <div class="card-name">${p.name}</div>
-            </div>`).join('')}
-        </div>
-        <div class="tier-label">TEAM MEMBERS</div>
-        <div class="grid-members">
-          ${T.members.map(name => `<div class="member-pill clickable-person" data-person="${name}">${name}</div>`).join('')}
-        </div>
+        <div id="team-sections"></div>
       `;
+
+      const sectionsEl = document.getElementById('team-sections');
+      const searchInput = document.getElementById('team-search');
+      const clearBtn = document.getElementById('team-search-clear');
+      const filterBtns = root.querySelectorAll('#team-filters .filter-btn');
 
       const overlay = document.getElementById('profile-overlay');
       const closeBtn = document.getElementById('profile-close');
@@ -179,6 +96,95 @@
       const pYearPill = document.getElementById('profile-year-pill');
       const pCourse = document.getElementById('profile-course');
 
+      function matchesQuery(name, extraText) {
+        if (!query) return true;
+        const info = T.profiles[name] || {};
+        const haystack = [name, extraText || '', info.role || '', info.year || '', info.course || ''].join(' ').toLowerCase();
+        return haystack.includes(query);
+      }
+
+      function renderSections() {
+        const showLeadership = activeGroup === 'All' || activeGroup === 'Leadership & Heads';
+        const showExecutives = activeGroup === 'All' || activeGroup === 'Executives';
+        const showAlumni = activeGroup === 'All' || activeGroup === 'Alumni';
+
+        const core = showLeadership ? T.coreLeadership.filter(p => matchesQuery(p.name, p.roleLabel)) : [];
+        const advisorMatch = showLeadership && matchesQuery(T.advisor.name, `${T.advisor.roleLabel} ${T.advisor.sub}`);
+        const heads = showLeadership ? T.departmentHeads.filter(p => matchesQuery(p.name, p.roleLabel)) : [];
+        const execs = showExecutives ? T.members.filter(name => matchesQuery(name, 'Executive')) : [];
+        const alumniList = showAlumni ? (T.alumni || []).filter(item => {
+          const name = typeof item === 'string' ? item : item.name;
+          const extra = typeof item === 'string' ? 'Alumni' : `${item.roleLabel || 'Alumni'} ${item.cohort || ''}`;
+          return matchesQuery(name, extra);
+        }) : [];
+
+        let html = '';
+
+        if (core.length) {
+          html += `
+            <div class="tier-label">CORE LEADERSHIP</div>
+            <div class="grid-2">
+              ${core.map(p => `
+                <div class="team-card clickable-person" tabindex="0" role="button" data-person="${p.name}">
+                  <div class="card-role">${p.roleLabel}</div>
+                  <div class="card-name">${p.name}</div>
+                </div>`).join('')}
+            </div>`;
+        }
+
+        if (advisorMatch) {
+          html += `
+            <div style="margin-top: 32px;">
+              <div class="team-card advisor-card clickable-person" tabindex="0" role="button" data-person="${T.advisor.name}">
+                <div class="card-role">${T.advisor.roleLabel}</div>
+                <div class="card-name">${T.advisor.name}</div>
+                <div class="card-sub">${T.advisor.sub}</div>
+              </div>
+            </div>`;
+        }
+
+        if (heads.length) {
+          html += `
+            <div class="tier-label">DEPARTMENT HEADS</div>
+            <div class="grid-4">
+              ${heads.map(p => `
+                <div class="team-card clickable-person" tabindex="0" role="button" data-person="${p.name}">
+                  <div class="card-role">${p.roleLabel}</div>
+                  <div class="card-name">${p.name}</div>
+                </div>`).join('')}
+            </div>`;
+        }
+
+        if (execs.length) {
+          html += `
+            <div class="tier-label">TEAM MEMBERS</div>
+            <div class="grid-members">
+              ${execs.map(name => `<div class="member-pill clickable-person" tabindex="0" role="button" data-person="${name}">${name}</div>`).join('')}
+            </div>`;
+        }
+
+        if (alumniList.length) {
+          html += `
+            <div class="tier-label">ALUMNI</div>
+            <div class="grid-members">
+              ${alumniList.map(item => {
+                const name = typeof item === 'string' ? item : item.name;
+                return `<div class="member-pill clickable-person" tabindex="0" role="button" data-person="${name}">${name}</div>`;
+              }).join('')}
+            </div>`;
+        } else if (activeGroup === 'Alumni' && !(T.alumni && T.alumni.length)) {
+          html += `
+            <div class="tier-label">ALUMNI</div>
+            <div class="empty-state-card">Alumni directory will be updated soon as graduating cohorts transition.</div>`;
+        }
+
+        if (!html) {
+          html = `<div class="empty-state-card">No team members match "<strong>${query.replace(/[<>&"]/g, '')}</strong>". Try clearing the search or switching groups.</div>`;
+        }
+
+        sectionsEl.innerHTML = html;
+      }
+
       function getYearPillClass(y) {
         const s = (y || '').toLowerCase();
         if (s.includes('1st') || s.includes('first') || s === '1') return 'pill-year-1';
@@ -187,7 +193,7 @@
         return 'pill-year-default';
       }
 
-      function openProfile(name) {
+      function openProfile(name, triggerEl) {
         const info = T.profiles[name] || { role: "Executive", year: "TBA", course: "TBA", photo: "" };
         pName.textContent = name;
         pRole.textContent = info.role;
@@ -206,17 +212,65 @@
           this.src = makeAvatarSVG(name);
         };
         pPhoto.src = info.photo ? info.photo : makeAvatarSVG(name);
-        overlay.classList.add('open');
+        if (window.ModalManager) {
+          window.ModalManager.open(overlay, triggerEl);
+        } else {
+          overlay.classList.add('open');
+        }
       }
 
-      function closeProfile() { overlay.classList.remove('open'); }
-      document.querySelectorAll('.clickable-person').forEach(el => {
-        el.addEventListener('click', () => openProfile(el.dataset.person));
+      function closeProfile() {
+        if (window.ModalManager) {
+          window.ModalManager.close(overlay);
+        } else {
+          overlay.classList.remove('open');
+        }
+      }
+
+      sectionsEl.addEventListener('click', (e) => {
+        const card = e.target.closest('.clickable-person');
+        if (card) openProfile(card.dataset.person, card);
       });
+      sectionsEl.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const card = e.target.closest('.clickable-person');
+        if (!card) return;
+        e.preventDefault();
+        openProfile(card.dataset.person, card);
+      });
+
+      searchInput.addEventListener('input', () => {
+        query = searchInput.value.trim().toLowerCase();
+        clearBtn.hidden = !query;
+        renderSections();
+      });
+
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        query = '';
+        clearBtn.hidden = true;
+        renderSections();
+        searchInput.focus();
+      });
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeGroup = btn.dataset.group;
+          filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+          renderSections();
+        });
+      });
+
       closeBtn.addEventListener('click', closeProfile);
       overlay.addEventListener('click', (e) => { if (e.target === overlay) closeProfile(); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay.classList.contains('open')) closeProfile(); });
-    })();
+
+      renderSections();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initTeamPage);
+    } else {
+      initTeamPage();
+    }
   </script>
 </body>
 </html>

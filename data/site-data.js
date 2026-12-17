@@ -38,26 +38,26 @@ window.TEAM_DATA = {
     "Swarga Lakeshri"
   ],
   profiles: {
-    "Yash Gupta": { role: "Core", year: "3rd Year", course: "B.Tech EXTC", photo: "Yash Gupta.jpeg" },
-    "Nayan Bohra": { role: "Core", year: "2nd Year", course: "B.Tech EXTC", photo: "Nayan Bohra.jpeg" },
-    "Prof. Prashant Kharote": { role: "Advisor", year: "—", course: "NMIMS MPSTME", photo: "Prof. Prashant Kharote.jpeg" },
-    "Darsheel Shah": { role: "Core", year: "2nd Year", course: "B.Tech EXTC", photo: "Darsheel Shah.jpeg" },
+    "Yash Gupta": { role: "Core", year: "3rd Year", course: "B.Tech EXTC", photo: "assets/images/Yash Gupta.jpeg" },
+    "Nayan Bohra": { role: "Core", year: "2nd Year", course: "B.Tech EXTC", photo: "assets/images/Nayan Bohra.jpeg" },
+    "Prof. Prashant Kharote": { role: "Advisor", year: "—", course: "NMIMS MPSTME", photo: "assets/images/Prof. Prashant Kharote.jpeg" },
+    "Darsheel Shah": { role: "Core", year: "2nd Year", course: "B.Tech EXTC", photo: "assets/images/Darsheel Shah.jpeg" },
     "TBA": { role: "Core", year: "TBA", course: "TBA", photo: "" },
-    "Abhinav": { role: "Executive", year: "1st Year", course: "TBA", photo: "Abhinav.jpeg" },
-    "Aditya Dubey": { role: "Executive", year: "3rd Year", course: "B.Tech EXTC", photo: "Aditya Dubey.jpeg" },
-    "Ananya Gupta": { role: "Executive", year: "TBA", course: "TBA", photo: "Ananya Gupta.jpeg" },
-    "Arnav Dhakad": { role: "Executive", year: "3rd Year", course: "TBA", photo: "Arnav Dhakad.jpeg" },
-    "Heer Shethia": { role: "Executive", year: "2nd Year", course: "TBA", photo: "Heer Shethia.jpeg" },
-    "Hrishi Mehta": { role: "Executive", year: "1st Year", course: "B.Tech CSE (Cyber Security)", photo: "Hrishi Mehta.jpeg" },
-    "Ishan Kinalekar": { role: "Executive", year: "1st Year", course: "B.Tech EXTC", photo: "Ishan Kinalekar.jpeg" },
-    "Ishita Manchanda": { role: "Executive", year: "2nd Year", course: "TBA", photo: "Ishita Manchanda.jpeg" },
-    "Monish Shah": { role: "Executive", year: "2nd Year", course: "B.Tech EXTC", photo: "Monish Shah.jpeg" },
-    "Pranjali Shenvi": { role: "Executive", year: "2nd Year", course: "TBA", photo: "Pranjali Shenvi.jpeg" },
-    "Rianna Mishra": { role: "Executive", year: "1st Year", course: "TBA", photo: "Rianna Mishra.jpeg" },
-    "Shiv Bhatt": { role: "Executive", year: "1st Year", course: "B.Tech EXTC", photo: "Shiv Bhatt.jpeg" },
-    "Shrihari Deshpande": { role: "Executive", year: "2nd Year", course: "B.Tech EXTC", photo: "Shrihari Deshpande.jpeg" },
-    "Sneh Rupapara": { role: "Executive", year: "2nd Year", course: "B.Tech EXTC", photo: "Sneh Rupapara.jpeg" },
-    "Swarga Lakeshri": { role: "Executive", year: "1st Year", course: "TBA", photo: "Swarga Lakeshri.jpeg" }
+    "Abhinav": { role: "Executive", year: "1st Year", course: "TBA", photo: "assets/images/Abhinav.jpeg" },
+    "Aditya Dubey": { role: "Executive", year: "3rd Year", course: "B.Tech EXTC", photo: "assets/images/Aditya Dubey.jpeg" },
+    "Ananya Gupta": { role: "Executive", year: "TBA", course: "TBA", photo: "assets/images/Ananya Gupta.jpeg" },
+    "Arnav Dhakad": { role: "Executive", year: "3rd Year", course: "TBA", photo: "assets/images/Arnav Dhakad.jpeg" },
+    "Heer Shethia": { role: "Executive", year: "2nd Year", course: "TBA", photo: "assets/images/Heer Shethia.jpeg" },
+    "Hrishi Mehta": { role: "Executive", year: "1st Year", course: "B.Tech CSE (Cyber Security)", photo: "assets/images/Hrishi Mehta.jpeg" },
+    "Ishan Kinalekar": { role: "Executive", year: "1st Year", course: "B.Tech EXTC", photo: "assets/images/Ishan Kinalekar.jpeg" },
+    "Ishita Manchanda": { role: "Executive", year: "2nd Year", course: "TBA", photo: "assets/images/Ishita Manchanda.jpeg" },
+    "Monish Shah": { role: "Executive", year: "2nd Year", course: "B.Tech EXTC", photo: "assets/images/Monish Shah.jpeg" },
+    "Pranjali Shenvi": { role: "Executive", year: "2nd Year", course: "TBA", photo: "assets/images/Pranjali Shenvi.jpeg" },
+    "Rianna Mishra": { role: "Executive", year: "1st Year", course: "TBA", photo: "assets/images/Rianna Mishra.jpeg" },
+    "Shiv Bhatt": { role: "Executive", year: "1st Year", course: "B.Tech EXTC", photo: "assets/images/Shiv Bhatt.jpeg" },
+    "Shrihari Deshpande": { role: "Executive", year: "2nd Year", course: "B.Tech EXTC", photo: "assets/images/Shrihari Deshpande.jpeg" },
+    "Sneh Rupapara": { role: "Executive", year: "2nd Year", course: "B.Tech EXTC", photo: "assets/images/Sneh Rupapara.jpeg" },
+    "Swarga Lakeshri": { role: "Executive", year: "1st Year", course: "TBA", photo: "assets/images/Swarga Lakeshri.jpeg" }
   }
 };
 
@@ -80,7 +80,7 @@ window.DRONE_DATA = {
       eventTag: "ISDC 2026",
       event: "SPROS ISDC 2026 — Global Rank 11",
       eventShort: "SPROS ISDC 2026",
-      image: "YR1 - ISDC 26.jpeg",
+      image: "assets/images/YR1 - ISDC 26.jpeg",
       svgTitle: "CHAKRAVIEW",
       svgSub: "ISDC 2026",
       brief: "First-year multirotor platform developed by Team Sudarshan for the SPROS International Space Drone Challenge (ISDC) 2026, where the team secured Global Rank 11.",
@@ -132,7 +132,7 @@ window.DRONE_DATA = {
       eventTag: "NIDAR 2026–27",
       event: "NIDAR 2026–27 (Drone Federation India)",
       eventShort: "NIDAR 2026–27",
-      image: "YR2 - NIDAR Drone.jpeg",
+      image: "assets/images/YR2 - NIDAR Drone.jpeg",
       svgTitle: "NIDAR DRONE",
       svgSub: "NIDAR 2026–27",
       brief: "Second-year autonomous UAV platform under active development for the National Innovation Challenge for Drone Application and Research (NIDAR 2026–27).",
@@ -144,7 +144,7 @@ window.DRONE_DATA = {
       eventTag: "ISDC 2027",
       event: "SPROS ISDC 2027",
       eventShort: "SPROS ISDC 2027",
-      image: "YR2 - Deimos.jpeg",
+      image: "assets/images/YR2 - Deimos.jpeg",
       svgTitle: "DEIMOS",
       svgSub: "ISDC 2027",
       brief: "Team Sudarshan's second-year autonomous space-drone platform under active development for SPROS ISDC 2027.",
@@ -203,22 +203,22 @@ window.GALLERY_DATA = [
   {
     yearTitle: "YEAR 1 — 2025–2026",
     highlight: {
-      src: "YR1 - Team Sudarshan.jpeg",
-      altExt: "YR1 - Team Sudarshan.jpg",
+      src: "assets/images/YR1 - Team Sudarshan.jpeg",
+      altExt: "assets/images/YR1 - Team Sudarshan.jpg",
       caption: "YR1 — Team Sudarshan"
     },
     items: [
-      { src: "YR1 - ISDC 26.jpeg", altExt: "YR1 - ISDC 26.jpg", caption: "YR1 — ISDC 26" },
-      { src: "YR1 - Flight Test.jpeg", altExt: "YR1 - Flight Test.jpg", caption: "YR1 — Flight Test" },
-      { src: "YR1 - First Year Multirotor Fleet.jpeg", altExt: "YR1 - First Year Multirotor Fleet.jpg", caption: "YR1 — First Year Multirotor Fleet" },
-      { src: "YR1 - Assembly & Learning.jpeg", altExt: "YR1 - Assembly & Learning.jpg", caption: "YR1 — Assembly & Learning" }
+      { src: "assets/images/YR1 - ISDC 26.jpeg", altExt: "assets/images/YR1 - ISDC 26.jpg", caption: "YR1 — ISDC 26" },
+      { src: "assets/images/YR1 - Flight Test.jpeg", altExt: "assets/images/YR1 - Flight Test.jpg", caption: "YR1 — Flight Test" },
+      { src: "assets/images/YR1 - First Year Multirotor Fleet.jpeg", altExt: "assets/images/YR1 - First Year Multirotor Fleet.jpg", caption: "YR1 — First Year Multirotor Fleet" },
+      { src: "assets/images/YR1 - Assembly & Learning.jpeg", altExt: "assets/images/YR1 - Assembly & Learning.jpg", caption: "YR1 — Assembly & Learning" }
     ]
   },
   {
     yearTitle: "YEAR 2 — 2026–2027",
     highlight: null,
     items: [
-      { src: "YR2 - Mission Planner Learning.jpg", altExt: "YR2 - Mission Planner Learning.jpeg", caption: "YR2 — Mission Planner Learning" }
+      { src: "assets/images/YR2 - Mission Planner Learning.jpg", altExt: "assets/images/YR2 - Mission Planner Learning.jpeg", caption: "YR2 — Mission Planner Learning" }
     ]
   }
 ];

@@ -90,7 +90,13 @@ html, body {
   overflow-x: hidden;
   display: flex;
   flex-direction: column;
-  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
 }
 
 body {

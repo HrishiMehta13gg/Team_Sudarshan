@@ -43,6 +43,41 @@
   <main>
     <h1 class="section-heading">MEET <span>THE TEAM</span></h1>
     <div id="team-root"></div>
+    <div class="profile-overlay" id="profile-overlay" role="dialog" aria-modal="true" aria-labelledby="profile-name">
+    <div class="profile-modal">
+      <button class="profile-close" id="profile-close" aria-label="Close profile">&times;</button>
+      <div class="profile-pic-box">
+        <img id="profile-photo" src="" alt="" />
+      </div>
+      <div class="profile-fields">
+        <div class="profile-field">
+          <span class="profile-field-label">Name:</span>
+          <span id="profile-name" style="font-weight: 600; font-size: 16px;"></span>
+        </div>
+        <div class="profile-field">
+          <span class="profile-field-label">Role:</span>
+          <span class="discord-pill pill-role">
+            <span class="discord-orb"></span>
+            <span id="profile-role"></span>
+          </span>
+        </div>
+        <div class="profile-field">
+          <span class="profile-field-label">Year:</span>
+          <span class="discord-pill pill-year-default" id="profile-year-pill">
+            <span class="discord-orb"></span>
+            <span id="profile-year"></span>
+          </span>
+        </div>
+        <div class="profile-field">
+          <span class="profile-field-label">Course:</span>
+          <span class="discord-pill pill-course">
+            <span class="discord-orb"></span>
+            <span id="profile-course"></span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
   </main>
 
   <footer>

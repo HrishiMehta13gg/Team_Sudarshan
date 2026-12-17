@@ -169,3 +169,49 @@ function makeDroneSVG(title, subtitle) {
   }
   requestAnimationFrame(render);
 })();
+
+// Smooth client-side page swap for Firefox/browsers without cross-document View Transitions
+(function () {
+  if (!window.location.protocol.startsWith('http')) return;
+  document.addEventListener('click', async (e) => {
+    const link = e.target.closest('a.nav-link, a.brand-lockup, a.btn-primary, a.btn-outline');
+    if (!link || link.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const href = link.getAttribute('href');
+    if (!href || !href.endsWith('.html')) return;
+
+    e.preventDefault();
+    try {
+      const res = await fetch(href);
+      if (!res.ok) { window.location.href = href; return; }
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const nextMain = doc.querySelector('main');
+      const curMain = document.querySelector('main');
+      if (!nextMain || !curMain) { window.location.href = href; return; }
+
+      curMain.innerHTML = nextMain.innerHTML;
+      document.title = doc.title;
+      history.pushState({}, '', href);
+
+      document.querySelectorAll('.nav-link').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === href);
+      });
+
+      // Re-run inline page render scripts inside the fetched document
+      doc.querySelectorAll('script:not([src])').forEach(oldScript => {
+        const s = document.createElement('script');
+        s.textContent = oldScript.textContent;
+        document.body.appendChild(s);
+        s.remove();
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (_) {
+      window.location.href = href;
+    }
+  });
+
+  window.addEventListener('popstate', () => {
+    window.location.reload();
+  });
+})();
